@@ -77,3 +77,52 @@ def filter_response_keys(items: list[dict[str, Any]], keys_to_keep: list[str] | 
         for key in keys_to_remove:
             item.pop(key, None)
     return items
+
+
+# Aggregation function validation
+VALID_EVENT_AGGREGATIONS = [
+    "count()",
+    "countDistinct(address)",
+    "countDistinct(contract_address)",
+    "countDistinct(transaction_hash)",
+    "min(block_number)",
+    "max(block_number)",
+    "min(block_timestamp)",
+    "max(block_timestamp)",
+]
+
+VALID_TRANSACTION_AGGREGATIONS = [
+    "count()",
+    "countDistinct(from_address)",
+    "countDistinct(to_address)",
+    "countDistinct(contract_address)",
+    "sum(value)",
+    "avg(value)",
+    "min(value)",
+    "max(value)",
+    "min(block_number)",
+    "max(block_number)",
+    "min(block_timestamp)",
+    "max(block_timestamp)",
+]
+
+
+def validate_aggregation(agg: str, valid_aggregations: list[str]) -> str:
+    """Validate an aggregation function string."""
+    # Handle aliases like "count() as event_count"
+    base_agg = agg.split(" as ")[0].strip()
+
+    if base_agg not in valid_aggregations:
+        raise ValueError(f"Invalid aggregation function: {base_agg}. Valid options: {valid_aggregations}")
+
+    return agg
+
+
+def validate_event_aggregation(agg: str) -> str:
+    """Validate an event aggregation function."""
+    return validate_aggregation(agg, VALID_EVENT_AGGREGATIONS)
+
+
+def validate_transaction_aggregation(agg: str) -> str:
+    """Validate a transaction aggregation function."""
+    return validate_aggregation(agg, VALID_TRANSACTION_AGGREGATIONS)
