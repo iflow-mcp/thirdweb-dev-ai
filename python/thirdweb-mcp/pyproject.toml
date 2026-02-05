@@ -1,5 +1,5 @@
 [project]
-name = "thirdweb-mcp"
+name = "iflow-mcp_thirdweb-dev-thirdweb-mcp"
 dynamic = ["version", "dependencies"]
 description = "thirdweb MCP"
 authors = [{ name = "thirdweb", email = "support@thirdweb.com" }]
@@ -8,7 +8,7 @@ readme = "README.md"
 license = "Apache-2.0"
 
 [project.scripts]
-thirdweb-mcp = "src.mcp:main"
+iflow-mcp_thirdweb-dev-thirdweb-mcp = "src.mcp:main"
 
 [dependency-groups]
 dev = [
@@ -50,4 +50,4 @@ format = "{base}"
 dev_mode = "env:THIRDWEB_DEV_MODE"
 
 [tool.uv.sources]
-thirdweb-ai = { workspace = true }
+# thirdweb-ai = { workspace = true }

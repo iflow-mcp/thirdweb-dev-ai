@@ -1,2 +1,2 @@
 [tool.uv.workspace]
-members = ["thirdweb-ai", "thirdweb-mcp"]
+members = ["thirdweb-ai", "iflow-mcp_thirdweb-dev-thirdweb-mcp"]

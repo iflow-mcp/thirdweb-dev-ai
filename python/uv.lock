@@ -1,5 +1,5 @@
 version = 1
-revision = 2
+revision = 3
 requires-python = ">=3.10, <4.0"
 resolution-markers = [
     "python_full_version >= '3.13'",
@@ -12,7 +12,6 @@ resolution-markers = [
 [manifest]
 members = [
     "thirdweb-ai",
-    "thirdweb-mcp",
 ]
 
 [[package]]
@@ -1145,7 +1144,7 @@ name = "exceptiongroup"
 version = "1.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/0b/9f/a65090624ecf468cdca03533906e7c69ed7588582240cfe7cc9e770b50eb/exceptiongroup-1.3.0.tar.gz", hash = "sha256:b241f5885f560bc56a59ee63ca4c6a8bfa46ae4ad651af316d4e81817bb9fd88", size = 29749, upload-time = "2025-05-10T17:42:51.123Z" }
 wheels = [
@@ -4237,7 +4236,6 @@ dev = [
     { name = "pytest-cov" },
     { name = "pytest-mock" },
     { name = "ruff" },
-    { name = "thirdweb-mcp" },
 ]
 
 [package.metadata]
@@ -4267,7 +4265,7 @@ requires-dist = [
     { name = "pydantic-ai", marker = "extra == 'pydantic-ai'", specifier = ">=0.0.39" },
     { name = "smolagents", marker = "extra == 'all'", specifier = ">=1.10.0" },
     { name = "smolagents", marker = "extra == 'smolagents'", specifier = ">=1.10.0" },
-    { name = "thirdweb-mcp", editable = "thirdweb-mcp" },
+    { name = "thirdweb-mcp", specifier = "==0.1.24" },
     { name = "web3", specifier = ">=7.9.0" },
 ]
 provides-extras = ["agentkit", "all", "autogen", "goat", "google-adk", "langchain", "llama-index", "mcp", "openai", "pydantic-ai", "smolagents"]
@@ -4281,37 +4279,20 @@ dev = [
     { name = "pytest-cov", specifier = ">=4.1.0,<5" },
     { name = "pytest-mock", specifier = ">=3.12.0,<4" },
     { name = "ruff", specifier = ">=0.9.10,<0.10" },
-    { name = "thirdweb-mcp", editable = "thirdweb-mcp" },
 ]
 
 [[package]]
 name = "thirdweb-mcp"
-source = { editable = "thirdweb-mcp" }
+version = "0.1.24"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
     { name = "mcp" },
     { name = "thirdweb-ai", extra = ["mcp"] },
 ]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pyright" },
-    { name = "ruff" },
-    { name = "thirdweb-ai", extra = ["mcp"] },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "click", specifier = ">=8.1.8,<9" },
-    { name = "mcp", specifier = ">=1.3.0,<2" },
-    { name = "thirdweb-ai", extras = ["mcp"], editable = "thirdweb-ai" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pyright", specifier = ">=1.1.396,<2" },
-    { name = "ruff", specifier = ">=0.9.10,<0.10" },
-    { name = "thirdweb-ai", extras = ["mcp"], editable = "thirdweb-ai" },
+sdist = { url = "https://files.pythonhosted.org/packages/e8/9c/982757e9a1bd4135b4e6a759c3dd97537af05f671839caf6a75351f65e44/thirdweb_mcp-0.1.24.tar.gz", hash = "sha256:dc87dfd02cd1fd5da756677b6edb46d73e9c34743c1f11d936ead02ebb4e51a8", size = 9864, upload-time = "2025-05-28T14:57:42.092Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0b/6e/aeb3fc851a4e193781a809a646cb9d6de0699131b75179bacd838efc00e1/thirdweb_mcp-0.1.24-py3-none-any.whl", hash = "sha256:c327631c942c3c0d9779b014871f8796e37d687936b135fc56297f77a27431dd", size = 9539, upload-time = "2025-05-28T14:57:40.714Z" },
 ]
 
 [[package]]

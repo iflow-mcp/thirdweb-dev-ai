@@ -49,7 +49,7 @@ dev = [
     "pytest-mock>=3.12.0,<4",
     "pytest-cov>=4.1.0,<5",
     "ipython>=8.34.0",
-    "thirdweb-mcp",
+    # "thirdweb-mcp",
 ]
 
 [tool.hatch.build.targets.sdist]
@@ -90,7 +90,7 @@ style = "semver"
 format = "{base}"
 
 [tool.uv.sources]
-thirdweb-mcp = { workspace = true }
+# thirdweb-mcp = { workspace = true }
 
 [tool.pyright]
 include = ["src"]
